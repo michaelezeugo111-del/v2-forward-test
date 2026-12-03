@@ -30,12 +30,15 @@ FIRST_UTC = pd.Timestamp('2026-05-31 21:30', tz='UTC')
 
 
 class FrameSource:
-    """Stands in for DukascopySource: serves only the hours that had ended at `now`."""
+    """Stands in for the price source: serves only the hours that had ended at `now`."""
     def __init__(self, h1, months):
         self.full, self.months = h1, months
 
     def update(self, now):
         self.now_b = to_broker(pd.DatetimeIndex([pd.Timestamp(now)]))[0]
+
+    def through(self):
+        return self.now_b.floor('h')
 
     def h1(self):
         through = self.now_b.floor('h')

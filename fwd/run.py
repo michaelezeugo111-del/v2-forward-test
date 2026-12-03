@@ -1,6 +1,6 @@
 """One run of the v2 forward tester. The scheduler calls `python -m fwd.run` every hour.
 
-Each run: fetch any new hourly prices -> build the completed H4 bars -> replay the v2 rules over every bar since the
+Each run: fetch any new hourly prices (OANDA's, from public GitHub data; Dukascopy optional) -> build the completed H4 bars -> replay the v2 rules over every bar since the
 forward start (so a late or missed run changes nothing) -> append what is new to the logs -> rewrite STATUS.md ->
 write the weekly report once a week is complete.
 
@@ -26,6 +26,7 @@ import pandas as pd
 
 from . import strategy as S
 from .dukascopy import DukascopySource, to_broker
+from .oanda_github import OandaGithubSource
 
 AGG = {'open': 'first', 'high': 'max', 'low': 'min', 'close': 'last', 'volume': 'sum'}
 H4 = pd.Timedelta(hours=4)
@@ -77,17 +78,21 @@ def load_cfg(root):
 
 def process_market(sym, mkt, cfg, state, src, now, root, stamp, log):
     fails = state.setdefault('fetch_failures', {})
+    fetch_error = None
     try:
         src.update(now)
         fails[sym] = 0
-    except Exception as e:   # a feed hiccup: carry on with the cached prices, fail the run only if it persists
+    except Exception as e:   # carry on with the cached prices, but the run will end as failed (GitHub emails you)
         fails[sym] = fails.get(sym, 0) + 1
-        log(f"{sym}: price fetch failed ({fails[sym]} runs in a row): {e!r}")
-        if fails[sym] >= 6:
-            raise RuntimeError(f"price feed has failed {fails[sym]} runs in a row") from e
+        fetch_error = f"price fetch failed ({fails[sym]} runs in a row): {e}"
+        log(f"{sym}: {fetch_error}")
+    if src.through() is None:
+        return dict(sym=sym, name=mkt.get('name', sym), note=f"error: no prices yet. {fetch_error}", error=True)
     h1, through = src.h1()
     h4, d1 = bars(h1, through)
     res = dict(sym=sym, name=mkt.get('name', sym), through=through, last_bar=h4.index[-1] if len(h4) else None)
+    if fetch_error:
+        res.update(error=True, fetch_error=fetch_error)
     if len(h4) < S.SMA_N + 100 or len(d1) < 300:
         res['note'] = f"not enough history yet ({len(h4)} H4 bars, {len(d1)} days)"
         return res
@@ -99,7 +104,8 @@ def process_market(sym, mkt, cfg, state, src, now, root, stamp, log):
     start = pd.Timestamp(start)
     res['start'] = start
     if h4.index[-1] < start:
-        res['note'] = f"waiting for the first bar ({_t(start)} broker time)"
+        res['note'] = (f"waiting for the first bar ({_t(start)} broker time). Prices arrive about once a day, "
+                       "usually a few hours after the 17:00 New York close")
         return res
     risk_total = cfg['account_size'] * cfg['risk_per_signal_set_pct'] / 100.0
     out, eq = S.run_market(h4, d1, mkt, start, risk_total)
@@ -181,6 +187,8 @@ def write_status(root, results, cfg, state, stamp):
     for r in results:
         L.append(f"## {r['name']}")
         L.append("")
+        if r.get('fetch_error'):
+            L += [f"- **Price update failed on this run:** {r['fetch_error']}. Shown below is the last good data.", ""]
         if r.get('note') or 'out' not in r:
             L += [f"- {r.get('note', 'no data')}", ""]
             continue
@@ -216,7 +224,11 @@ def main(argv=None, root=ROOT, source_factory=None, now=None, log=print):
     cfg = load_cfg(root)
     spath = os.path.join(root, 'state', 'state.json')
     state = json.load(open(spath)) if os.path.exists(spath) else {'start': {}, 'last_bar': {}}
-    source_factory = source_factory or (lambda sym: DukascopySource(sym, os.path.join(root, 'data'), cfg['bootstrap_months'], log))
+    for d in ('data', 'logs', 'state', 'reports'):   # the save step on GitHub needs every one of these to exist
+        os.makedirs(os.path.join(root, d), exist_ok=True)
+    if source_factory is None:
+        Src = DukascopySource if cfg.get('price_source', 'oanda') == 'dukascopy' else OandaGithubSource
+        source_factory = lambda sym: Src(sym, os.path.join(root, 'data'), cfg['bootstrap_months'], log)
     results = []
     for sym, mkt in cfg['markets'].items():
         if not mkt.get('enabled', True):
@@ -225,7 +237,7 @@ def main(argv=None, root=ROOT, source_factory=None, now=None, log=print):
             results.append(process_market(sym, mkt, cfg, state, source_factory(sym), now, root, stamp, log))
         except Exception as e:   # one market failing must not stop the others
             log(f"{sym}: ERROR {e!r}")
-            results.append(dict(sym=sym, name=mkt.get('name', sym), note=f"error on this run: {e!r}"))
+            results.append(dict(sym=sym, name=mkt.get('name', sym), note=f"error on this run: {e!r}", error=True))
     write_status(root, results, cfg, state, stamp)
     from .report import maybe_weekly
     rep = maybe_weekly(root, results, cfg, state, now, log)
@@ -238,7 +250,10 @@ def main(argv=None, root=ROOT, source_factory=None, now=None, log=print):
             f.write(f"report={os.path.relpath(rep, root)}\n")
     for r in results:
         log(f"{r['sym']}: " + (r.get('note') or f"last bar {_t(r['last_bar'])}, {r.get('new_bars', 0)} new bars, {r.get('new_events', 0)} events"))
-    if any('error' in (r.get('note') or '') for r in results):
+    for r in results:
+        if r.get('fetch_error'):
+            log(f"{r['sym']}: FAILED: {r['fetch_error']}")
+    if any(r.get('error') for r in results):
         sys.exit(1)   # makes the run show red on GitHub, which emails you
     return results
 

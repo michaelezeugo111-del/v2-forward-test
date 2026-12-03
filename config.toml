@@ -12,6 +12,10 @@ risk_per_signal_set_pct = 1.0     # split equally across the four channel system
 # History loaded on the first run. 14 months is the minimum for the 600-bar average and the 126-day trend sizing.
 bootstrap_months = 24
 
+# Where prices come from. "oanda" (default): OANDA's prices from free public GitHub data, the same data as the
+# backtests; updated about once a day. "dukascopy": Dukascopy's free feed (it refuses GitHub's servers at times).
+price_source = "oanda"
+
 # Open a GitHub issue with each weekly report (GitHub then emails it to you).
 weekly_issue = true
 
