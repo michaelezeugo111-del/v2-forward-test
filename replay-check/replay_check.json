@@ -1,0 +1,35 @@
+{
+ "XAUUSD": {
+  "bars": 793,
+  "decisions": 3172,
+  "signal_diffs": 0,
+  "position_diffs": 0,
+  "trades_matched": 13,
+  "trade_diffs": 0,
+  "open_at_end": 0,
+  "logged_pnl": -28.32,
+  "backtest_pnl": -28.33
+ },
+ "XAGUSD": {
+  "bars": 793,
+  "decisions": 3172,
+  "signal_diffs": 0,
+  "position_diffs": 0,
+  "trades_matched": 10,
+  "trade_diffs": 0,
+  "open_at_end": 0,
+  "logged_pnl": -64.98,
+  "backtest_pnl": -64.95
+ },
+ "USDJPY": {
+  "bars": 795,
+  "decisions": 3180,
+  "signal_diffs": 0,
+  "position_diffs": 0,
+  "trades_matched": 27,
+  "trade_diffs": 0,
+  "open_at_end": 4,
+  "logged_pnl": 52.84,
+  "backtest_pnl": 52.82
+ }
+}

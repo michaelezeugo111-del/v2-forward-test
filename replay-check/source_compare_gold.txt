@@ -1,0 +1,7 @@
+H4 bars compared 558 only in OANDA 0 only in Duka 0
+close diff median $0.32, 95th pct $1.27, max $4.95; high diff median $0.29
+D20/10 trades OANDA 4 Duka 4 same entry bar 4 P&L OANDA -9 Duka -9
+D40/20 trades OANDA 2 Duka 2 same entry bar 2 P&L OANDA -2 Duka -2
+D55/20 trades OANDA 2 Duka 2 same entry bar 2 P&L OANDA -2 Duka -2
+D15/15 trades OANDA 5 Duka 5 same entry bar 5 P&L OANDA -15 Duka -15
+signal agreement 100.00% total P&L OANDA -28 Duka -28

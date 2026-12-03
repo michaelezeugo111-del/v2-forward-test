@@ -1,0 +1,37 @@
+# v2 forward test settings. Edit, commit, and the next hourly run uses them.
+
+# First bar of the forward test, in broker time (New York time + 7 hours, like the backtests).
+# "auto" starts at the bar that is forming when the tester first runs.
+# A past date such as "2026-11-02" also works: the tester then plays the rules over those bars first.
+start = "auto"
+
+# Paper account per market. Each market has its own account so it can be compared with its own backtest.
+account_size = 10000.0
+risk_per_signal_set_pct = 1.0     # split equally across the four channel systems (0.25% each)
+
+# History loaded on the first run. 14 months is the minimum for the 600-bar average and the 126-day trend sizing.
+bootstrap_months = 24
+
+# Open a GitHub issue with each weekly report (GitHub then emails it to you).
+weekly_issue = true
+
+[markets.XAUUSD]
+enabled = true
+name = "Gold"
+# v2's own cost model: $0.40 + 1 basis point of price per ounce, round trip (spread, slippage, commission)
+cost_model = "v2_gold"
+# Yearly swap charged on a long position's value. 7.6 = US policy rate about 3.6% + 4% markup (FTMO-like).
+# Replace with your broker's long swap for XAUUSD if you know it.
+swap_long_pct_per_year = 7.6
+
+[markets.XAGUSD]
+enabled = true
+name = "Silver (optional extra)"
+cost_bp_roundtrip = 12.0          # v4 estimate for retail silver CFDs
+swap_long_pct_per_year = 6.1      # US rate + 2.5%, as in v4
+
+[markets.USDJPY]
+enabled = true
+name = "USDJPY (optional extra)"
+cost_bp_roundtrip = 1.5           # v4 estimate
+swap_long_pct_per_year = -1.85    # negative = a long earns swap: JPY rate 0.75% - USD rate 3.6% + 1% markup

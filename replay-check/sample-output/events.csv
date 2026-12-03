@@ -1,0 +1,277 @@
+logged_at_utc,market,bar_time,system,event,price,stop,detail
+2026-06-02 13:30,USDJPY,2026-06-02 12:00,D15/15,BUY SIGNAL,159.784,0.46713,"buy at next bar's open, stop 0.46713 below the fill, size x0.75"
+2026-06-02 13:30,USDJPY,2026-06-02 12:00,D20/10,BUY SIGNAL,159.784,0.46713,"buy at next bar's open, stop 0.46713 below the fill, size x0.75"
+2026-06-02 13:30,USDJPY,2026-06-02 12:00,D40/20,BUY SIGNAL,159.784,0.46713,"buy at next bar's open, stop 0.46713 below the fill, size x0.75"
+2026-06-02 13:30,USDJPY,2026-06-02 12:00,D55/20,BUY SIGNAL,159.784,0.46713,"buy at next bar's open, stop 0.46713 below the fill, size x0.75"
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D15/15,BOUGHT,159.782,159.31487,"size x0.75, 39.92 units"
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D20/10,BOUGHT,159.782,159.31487,"size x0.75, 39.92 units"
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D40/20,BOUGHT,159.782,159.31487,"size x0.75, 39.92 units"
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-02 17:30,USDJPY,2026-06-02 16:00,D55/20,BOUGHT,159.782,159.31487,"size x0.75, 39.92 units"
+2026-06-03 09:30,USDJPY,2026-06-03 08:00,D15/15,SOLD,159.39204,,"stop, P&L $-16.20 (-0.65R)"
+2026-06-03 09:30,USDJPY,2026-06-03 08:00,D20/10,SOLD,159.39204,,"stop, P&L $-16.20 (-0.65R)"
+2026-06-03 09:30,USDJPY,2026-06-03 08:00,D40/20,SOLD,159.39204,,"stop, P&L $-16.20 (-0.65R)"
+2026-06-03 09:30,USDJPY,2026-06-03 08:00,D55/20,SOLD,159.39204,,"stop, P&L $-16.20 (-0.65R)"
+2026-06-03 21:30,USDJPY,2026-06-03 20:00,D15/15,BUY SIGNAL,160.092,0.53121,"buy at next bar's open, stop 0.53121 below the fill, size x0.77"
+2026-06-03 21:30,USDJPY,2026-06-03 20:00,D20/10,BUY SIGNAL,160.092,0.53121,"buy at next bar's open, stop 0.53121 below the fill, size x0.77"
+2026-06-03 21:30,USDJPY,2026-06-03 20:00,D40/20,BUY SIGNAL,160.092,0.53121,"buy at next bar's open, stop 0.53121 below the fill, size x0.77"
+2026-06-03 21:30,USDJPY,2026-06-03 20:00,D55/20,BUY SIGNAL,160.092,0.53121,"buy at next bar's open, stop 0.53121 below the fill, size x0.77"
+2026-06-04 01:30,USDJPY,2026-06-04 00:00,D15/15,BOUGHT,160.056,159.52479,"size x0.77, 36.09 units"
+2026-06-04 01:30,USDJPY,2026-06-04 00:00,D20/10,BOUGHT,160.056,159.52479,"size x0.77, 36.09 units"
+2026-06-04 01:30,USDJPY,2026-06-04 00:00,D40/20,BOUGHT,160.056,159.52479,"size x0.77, 36.09 units"
+2026-06-04 01:30,USDJPY,2026-06-04 00:00,D55/20,BOUGHT,160.056,159.52479,"size x0.77, 36.09 units"
+2026-06-05 13:30,USDJPY,2026-06-05 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-05 13:30,USDJPY,2026-06-05 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-05 13:30,USDJPY,2026-06-05 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-05 13:30,USDJPY,2026-06-05 12:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-05 17:30,USDJPY,2026-06-05 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-05 17:30,USDJPY,2026-06-05 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-05 17:30,USDJPY,2026-06-05 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-05 17:30,USDJPY,2026-06-05 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-09 17:30,USDJPY,2026-06-09 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-09 17:30,USDJPY,2026-06-09 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-09 17:30,USDJPY,2026-06-09 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-09 17:30,USDJPY,2026-06-09 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-10 21:30,USDJPY,2026-06-10 20:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-10 21:30,USDJPY,2026-06-10 20:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-10 21:30,USDJPY,2026-06-10 20:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-10 21:30,USDJPY,2026-06-10 20:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-11 21:30,USDJPY,2026-06-11 20:00,D15/15,SOLD,159.94303,,"stop, P&L $-2.89 (-0.12R)"
+2026-06-11 21:30,USDJPY,2026-06-11 20:00,D20/10,SOLD,159.94303,,"stop, P&L $-2.89 (-0.12R)"
+2026-06-11 21:30,USDJPY,2026-06-11 20:00,D40/20,SOLD,159.94303,,"stop, P&L $-2.89 (-0.12R)"
+2026-06-11 21:30,USDJPY,2026-06-11 20:00,D55/20,SOLD,159.94303,,"stop, P&L $-2.89 (-0.12R)"
+2026-06-17 21:30,USDJPY,2026-06-17 20:00,D15/15,BUY SIGNAL,160.684,0.64707,"buy at next bar's open, stop 0.64707 below the fill, size x0.78"
+2026-06-17 21:30,USDJPY,2026-06-17 20:00,D20/10,BUY SIGNAL,160.684,0.64707,"buy at next bar's open, stop 0.64707 below the fill, size x0.78"
+2026-06-17 21:30,USDJPY,2026-06-17 20:00,D40/20,BUY SIGNAL,160.684,0.64707,"buy at next bar's open, stop 0.64707 below the fill, size x0.78"
+2026-06-17 21:30,USDJPY,2026-06-17 20:00,D55/20,BUY SIGNAL,160.684,0.64707,"buy at next bar's open, stop 0.64707 below the fill, size x0.78"
+2026-06-18 01:30,USDJPY,2026-06-18 00:00,D15/15,BOUGHT,160.662,160.01493,"size x0.78, 30 units"
+2026-06-18 01:30,USDJPY,2026-06-18 00:00,D20/10,BOUGHT,160.662,160.01493,"size x0.78, 30 units"
+2026-06-18 01:30,USDJPY,2026-06-18 00:00,D40/20,BOUGHT,160.662,160.01493,"size x0.78, 30 units"
+2026-06-18 01:30,USDJPY,2026-06-18 00:00,D55/20,BOUGHT,160.662,160.01493,"size x0.78, 30 units"
+2026-06-18 13:30,USDJPY,2026-06-18 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-18 13:30,USDJPY,2026-06-18 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-18 13:30,USDJPY,2026-06-18 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-18 13:30,USDJPY,2026-06-18 12:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-18 17:30,USDJPY,2026-06-18 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-18 17:30,USDJPY,2026-06-18 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-18 17:30,USDJPY,2026-06-18 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-18 17:30,USDJPY,2026-06-18 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-30 01:30,USDJPY,2026-06-30 00:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-30 01:30,USDJPY,2026-06-30 00:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-30 01:30,USDJPY,2026-06-30 00:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-30 01:30,USDJPY,2026-06-30 00:00,D55/20,buy signal ignored,,,already in a trade
+2026-06-30 17:30,USDJPY,2026-06-30 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-06-30 17:30,USDJPY,2026-06-30 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-06-30 17:30,USDJPY,2026-06-30 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-06-30 17:30,USDJPY,2026-06-30 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-01 02:30,USDJPY,2026-07-01 00:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-01 02:30,USDJPY,2026-07-01 00:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-01 02:30,USDJPY,2026-07-01 00:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-01 02:30,USDJPY,2026-07-01 00:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-02 09:30,USDJPY,2026-07-02 08:00,D15/15,SOLD,161.97437,,"stop, P&L $42.07 (+1.68R)"
+2026-07-02 09:30,USDJPY,2026-07-02 08:00,D20/10,SOLD,161.97437,,"stop, P&L $42.07 (+1.68R)"
+2026-07-02 09:30,USDJPY,2026-07-02 08:00,D40/20,SOLD,161.97437,,"stop, P&L $42.07 (+1.68R)"
+2026-07-02 09:30,USDJPY,2026-07-02 08:00,D55/20,SOLD,161.97437,,"stop, P&L $42.07 (+1.68R)"
+2026-07-08 09:30,USDJPY,2026-07-08 08:00,D15/15,BUY SIGNAL,162.49,0.93195,"buy at next bar's open, stop 0.93195 below the fill, size x0.73"
+2026-07-08 09:30,USDJPY,2026-07-08 08:00,D20/10,BUY SIGNAL,162.49,0.93195,"buy at next bar's open, stop 0.93195 below the fill, size x0.73"
+2026-07-08 13:30,USDJPY,2026-07-08 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-08 13:30,USDJPY,2026-07-08 12:00,D15/15,BOUGHT,162.49,161.55805,"size x0.73, 19.48 units"
+2026-07-08 13:30,USDJPY,2026-07-08 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-08 13:30,USDJPY,2026-07-08 12:00,D20/10,BOUGHT,162.49,161.55805,"size x0.73, 19.48 units"
+2026-07-10 01:30,USDJPY,2026-07-10 00:00,D20/10,SOLD,162.057,,"exit channel, P&L $-8.59 (-0.34R)"
+2026-07-10 05:30,USDJPY,2026-07-10 04:00,D15/15,SOLD,161.63026,,"stop, P&L $-16.90 (-0.68R)"
+2026-07-16 18:30,USDJPY,2026-07-16 16:00,D15/15,BUY SIGNAL,162.48,0.8597,"buy at next bar's open, stop 0.8597 below the fill, size x0.73"
+2026-07-16 21:30,USDJPY,2026-07-16 20:00,D15/15,BOUGHT,162.479,161.6193,"size x0.73, 21.3 units"
+2026-07-21 09:30,USDJPY,2026-07-21 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-21 09:30,USDJPY,2026-07-21 08:00,D20/10,BUY SIGNAL,162.686,0.65929,"buy at next bar's open, stop 0.65929 below the fill, size x0.91"
+2026-07-21 09:30,USDJPY,2026-07-21 08:00,D40/20,BUY SIGNAL,162.686,0.65929,"buy at next bar's open, stop 0.65929 below the fill, size x0.91"
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D20/10,BOUGHT,162.686,162.02671,"size x0.91, 34.69 units"
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D40/20,BOUGHT,162.686,162.02671,"size x0.91, 34.69 units"
+2026-07-21 13:30,USDJPY,2026-07-21 12:00,D55/20,BUY SIGNAL,162.726,0.65662,"buy at next bar's open, stop 0.65662 below the fill, size x0.91"
+2026-07-21 17:30,USDJPY,2026-07-21 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-21 17:30,USDJPY,2026-07-21 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-21 17:30,USDJPY,2026-07-21 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-21 17:30,USDJPY,2026-07-21 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-21 17:30,USDJPY,2026-07-21 16:00,D55/20,BOUGHT,162.726,162.06938,"size x0.91, 34.83 units"
+2026-07-21 21:30,USDJPY,2026-07-21 20:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-21 21:30,USDJPY,2026-07-21 20:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-21 21:30,USDJPY,2026-07-21 20:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-21 21:30,USDJPY,2026-07-21 20:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-23 09:30,USDJPY,2026-07-23 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-23 09:30,USDJPY,2026-07-23 08:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-23 09:30,USDJPY,2026-07-23 08:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-23 09:30,USDJPY,2026-07-23 08:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-23 13:30,USDJPY,2026-07-23 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-23 13:30,USDJPY,2026-07-23 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-23 13:30,USDJPY,2026-07-23 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-23 13:30,USDJPY,2026-07-23 12:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-23 17:30,USDJPY,2026-07-23 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-07-23 17:30,USDJPY,2026-07-23 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-07-23 17:30,USDJPY,2026-07-23 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-07-23 17:30,USDJPY,2026-07-23 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-07-29 05:30,USDJPY,2026-07-29 04:00,D20/10,SOLD,163.426,,"exit channel, P&L $27.12 (+1.08R)"
+2026-07-30 14:30,USDJPY,2026-07-30 12:00,D15/15,SOLD,163.18224,,"stop, P&L $16.92 (+0.68R)"
+2026-07-30 14:30,USDJPY,2026-07-30 12:00,D40/20,SOLD,163.18224,,"stop, P&L $18.94 (+0.76R)"
+2026-07-30 14:30,USDJPY,2026-07-30 12:00,D55/20,SOLD,163.18224,,"stop, P&L $17.63 (+0.71R)"
+2026-08-11 01:30,XAUUSD,2026-08-11 00:00,D15/15,BUY SIGNAL,4409.495,108.68287,"buy at next bar's open, stop 108.68 below the fill, size x0.25"
+2026-08-11 01:30,XAUUSD,2026-08-11 00:00,D20/10,BUY SIGNAL,4409.495,108.68287,"buy at next bar's open, stop 108.68 below the fill, size x0.25"
+2026-08-11 01:30,XAUUSD,2026-08-11 00:00,D40/20,BUY SIGNAL,4409.495,108.68287,"buy at next bar's open, stop 108.68 below the fill, size x0.25"
+2026-08-11 01:30,XAUUSD,2026-08-11 00:00,D55/20,BUY SIGNAL,4409.495,108.68287,"buy at next bar's open, stop 108.68 below the fill, size x0.25"
+2026-08-11 05:30,XAUUSD,2026-08-11 04:00,D15/15,BOUGHT,4409.49,4300.80713,"size x0.25, 0.05751 units"
+2026-08-11 05:30,XAUUSD,2026-08-11 04:00,D20/10,BOUGHT,4409.49,4300.80713,"size x0.25, 0.05751 units"
+2026-08-11 05:30,XAUUSD,2026-08-11 04:00,D40/20,BOUGHT,4409.49,4300.80713,"size x0.25, 0.05751 units"
+2026-08-11 05:30,XAUUSD,2026-08-11 04:00,D55/20,BOUGHT,4409.49,4300.80713,"size x0.25, 0.05751 units"
+2026-08-12 13:30,XAUUSD,2026-08-12 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-12 13:30,XAUUSD,2026-08-12 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-12 13:30,XAUUSD,2026-08-12 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-12 13:30,XAUUSD,2026-08-12 12:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-13 21:30,XAUUSD,2026-08-13 20:00,D15/15,SOLD,4351.27,,"exit channel, P&L $-3.50 (-0.14R)"
+2026-08-13 21:30,XAUUSD,2026-08-13 20:00,D20/10,SOLD,4351.27,,"exit channel, P&L $-3.50 (-0.14R)"
+2026-08-14 05:30,XAUUSD,2026-08-14 04:00,D40/20,SOLD,4327.015,,"exit channel, P&L $-4.95 (-0.20R)"
+2026-08-14 05:30,XAUUSD,2026-08-14 04:00,D55/20,SOLD,4327.015,,"exit channel, P&L $-4.95 (-0.20R)"
+2026-08-18 01:30,XAUUSD,2026-08-18 00:00,D15/15,BUY SIGNAL,4434.46,102.33735,"buy at next bar's open, stop 102.34 below the fill, size x0.25"
+2026-08-18 05:30,XAUUSD,2026-08-18 04:00,D15/15,BOUGHT,4434.435,4332.09765,"size x0.25, 0.06107 units"
+2026-08-18 21:30,XAUUSD,2026-08-18 20:00,D15/15,SOLD,4332.09765,,"stop, P&L $-6.30 (-0.25R)"
+2026-08-19 13:30,XAUUSD,2026-08-19 12:00,D15/15,BUY SIGNAL,4438.87,108.76596,"buy at next bar's open, stop 108.77 below the fill, size x0.25"
+2026-08-19 13:30,XAUUSD,2026-08-19 12:00,D20/10,BUY SIGNAL,4438.87,108.76596,"buy at next bar's open, stop 108.77 below the fill, size x0.25"
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D15/15,BOUGHT,4438.875,4330.10904,"size x0.25, 0.05746 units"
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D20/10,BOUGHT,4438.875,4330.10904,"size x0.25, 0.05746 units"
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D40/20,BUY SIGNAL,4493.395,114.59866,"buy at next bar's open, stop 114.6 below the fill, size x0.25"
+2026-08-19 17:30,XAUUSD,2026-08-19 16:00,D55/20,BUY SIGNAL,4493.395,114.59866,"buy at next bar's open, stop 114.6 below the fill, size x0.25"
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D40/20,BOUGHT,4493.52,4378.92134,"size x0.25, 0.05454 units"
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-19 22:30,XAUUSD,2026-08-19 20:00,D55/20,BOUGHT,4493.52,4378.92134,"size x0.25, 0.05454 units"
+2026-08-21 09:30,XAUUSD,2026-08-21 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-21 09:30,XAUUSD,2026-08-21 08:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-21 09:30,XAUUSD,2026-08-21 08:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-21 09:30,XAUUSD,2026-08-21 08:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-21 09:30,XAGUSD,2026-08-21 08:00,D15/15,BUY SIGNAL,69.8255,3.20913,"buy at next bar's open, stop 3.2091 below the fill, size x0.25"
+2026-08-21 09:30,XAGUSD,2026-08-21 08:00,D20/10,BUY SIGNAL,69.8255,3.20913,"buy at next bar's open, stop 3.2091 below the fill, size x0.25"
+2026-08-21 09:30,XAGUSD,2026-08-21 08:00,D40/20,BUY SIGNAL,69.8255,3.20913,"buy at next bar's open, stop 3.2091 below the fill, size x0.25"
+2026-08-21 09:30,XAGUSD,2026-08-21 08:00,D55/20,BUY SIGNAL,69.8255,3.20913,"buy at next bar's open, stop 3.2091 below the fill, size x0.25"
+2026-08-21 13:30,XAGUSD,2026-08-21 12:00,D15/15,BOUGHT,69.8285,66.61937,"size x0.25, 1.948 units"
+2026-08-21 13:30,XAGUSD,2026-08-21 12:00,D20/10,BOUGHT,69.8285,66.61937,"size x0.25, 1.948 units"
+2026-08-21 13:30,XAGUSD,2026-08-21 12:00,D40/20,BOUGHT,69.8285,66.61937,"size x0.25, 1.948 units"
+2026-08-21 13:30,XAGUSD,2026-08-21 12:00,D55/20,BOUGHT,69.8285,66.61937,"size x0.25, 1.948 units"
+2026-08-21 17:30,XAUUSD,2026-08-21 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-21 17:30,XAUUSD,2026-08-21 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-21 17:30,XAUUSD,2026-08-21 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-21 17:30,XAUUSD,2026-08-21 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-24 13:30,XAUUSD,2026-08-24 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-24 13:30,XAUUSD,2026-08-24 12:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-24 13:30,XAUUSD,2026-08-24 12:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-24 13:30,XAUUSD,2026-08-24 12:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-25 01:30,XAUUSD,2026-08-25 00:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-25 01:30,XAUUSD,2026-08-25 00:00,D20/10,buy signal ignored,,,already in a trade
+2026-08-25 01:30,XAUUSD,2026-08-25 00:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-25 01:30,XAUUSD,2026-08-25 00:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-25 05:30,XAGUSD,2026-08-25 04:00,D20/10,SOLD,67.8145,,"exit channel, P&L $-4.18 (-0.17R)"
+2026-08-26 17:30,XAUUSD,2026-08-26 16:00,D15/15,SOLD,4591.64,,"exit channel, P&L $8.36 (+0.33R)"
+2026-08-26 17:30,XAUUSD,2026-08-26 16:00,D20/10,SOLD,4591.64,,"exit channel, P&L $8.36 (+0.33R)"
+2026-08-28 09:30,XAGUSD,2026-08-28 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-08-28 09:30,XAGUSD,2026-08-28 08:00,D20/10,BUY SIGNAL,70.3535,3.22967,"buy at next bar's open, stop 3.2297 below the fill, size x0.27"
+2026-08-28 09:30,XAGUSD,2026-08-28 08:00,D40/20,buy signal ignored,,,already in a trade
+2026-08-28 09:30,XAGUSD,2026-08-28 08:00,D55/20,buy signal ignored,,,already in a trade
+2026-08-28 13:30,XAGUSD,2026-08-28 12:00,D20/10,BOUGHT,70.351,67.12133,"size x0.27, 2.078 units"
+2026-08-28 17:30,XAUUSD,2026-08-28 16:00,D40/20,SOLD,4554.96401,,"stop, P&L $2.85 (+0.11R)"
+2026-08-28 17:30,XAUUSD,2026-08-28 16:00,D55/20,SOLD,4554.96401,,"stop, P&L $2.85 (+0.11R)"
+2026-08-28 17:30,XAGUSD,2026-08-28 16:00,D15/15,SOLD,66.73598,,"stop, P&L $-6.35 (-0.25R)"
+2026-08-28 17:30,XAGUSD,2026-08-28 16:00,D20/10,SOLD,67.12133,,"stop, P&L $-6.89 (-0.28R)"
+2026-08-28 17:30,XAGUSD,2026-08-28 16:00,D40/20,SOLD,66.73598,,"stop, P&L $-6.35 (-0.25R)"
+2026-08-28 17:30,XAGUSD,2026-08-28 16:00,D55/20,SOLD,66.73598,,"stop, P&L $-6.35 (-0.25R)"
+2026-08-28 17:30,USDJPY,2026-08-28 16:00,D15/15,BUY SIGNAL,160.195,0.82023,"buy at next bar's open, stop 0.82023 below the fill, size x0.64"
+2026-08-28 17:30,USDJPY,2026-08-28 16:00,D20/10,BUY SIGNAL,160.195,0.82023,"buy at next bar's open, stop 0.82023 below the fill, size x0.64"
+2026-08-28 17:30,USDJPY,2026-08-28 16:00,D40/20,BUY SIGNAL,160.195,0.82023,"buy at next bar's open, stop 0.82023 below the fill, size x0.64"
+2026-08-28 17:30,USDJPY,2026-08-28 16:00,D55/20,BUY SIGNAL,160.195,0.82023,"buy at next bar's open, stop 0.82023 below the fill, size x0.64"
+2026-08-28 22:30,USDJPY,2026-08-28 20:00,D15/15,BOUGHT,160.196,159.37577,"size x0.64, 19.59 units"
+2026-08-28 22:30,USDJPY,2026-08-28 20:00,D20/10,BOUGHT,160.196,159.37577,"size x0.64, 19.59 units"
+2026-08-28 22:30,USDJPY,2026-08-28 20:00,D40/20,BOUGHT,160.196,159.37577,"size x0.64, 19.59 units"
+2026-08-28 22:30,USDJPY,2026-08-28 20:00,D55/20,BOUGHT,160.196,159.37577,"size x0.64, 19.59 units"
+2026-09-02 01:30,USDJPY,2026-09-02 00:00,D15/15,buy signal ignored,,,already in a trade
+2026-09-02 01:30,USDJPY,2026-09-02 00:00,D20/10,buy signal ignored,,,already in a trade
+2026-09-02 01:30,USDJPY,2026-09-02 00:00,D40/20,buy signal ignored,,,already in a trade
+2026-09-02 01:30,USDJPY,2026-09-02 00:00,D55/20,buy signal ignored,,,already in a trade
+2026-09-02 17:30,USDJPY,2026-09-02 16:00,D15/15,SOLD,159.37577,,"stop, P&L $-15.74 (-0.63R)"
+2026-09-02 17:30,USDJPY,2026-09-02 16:00,D20/10,SOLD,159.37577,,"stop, P&L $-15.74 (-0.63R)"
+2026-09-02 17:30,USDJPY,2026-09-02 16:00,D40/20,SOLD,159.37577,,"stop, P&L $-15.74 (-0.63R)"
+2026-09-02 17:30,USDJPY,2026-09-02 16:00,D55/20,SOLD,159.37577,,"stop, P&L $-15.74 (-0.63R)"
+2026-09-03 13:30,XAUUSD,2026-09-03 12:00,D15/15,BUY SIGNAL,4493.54,122.37268,"buy at next bar's open, stop 122.37 below the fill, size x0.25"
+2026-09-03 13:30,XAUUSD,2026-09-03 12:00,D20/10,BUY SIGNAL,4493.54,122.37268,"buy at next bar's open, stop 122.37 below the fill, size x0.25"
+2026-09-03 17:30,XAUUSD,2026-09-03 16:00,D15/15,BOUGHT,4493.535,4371.16232,"size x0.25, 0.05107 units"
+2026-09-03 17:30,XAUUSD,2026-09-03 16:00,D20/10,BOUGHT,4493.535,4371.16232,"size x0.25, 0.05107 units"
+2026-09-04 17:30,XAUUSD,2026-09-04 16:00,D15/15,SOLD,4371.16232,,"stop, P&L $-6.34 (-0.25R)"
+2026-09-04 17:30,XAUUSD,2026-09-04 16:00,D20/10,SOLD,4371.16232,,"stop, P&L $-6.34 (-0.25R)"
+2026-09-09 17:30,XAGUSD,2026-09-09 16:00,D15/15,BUY SIGNAL,67.87,2.79446,"buy at next bar's open, stop 2.7945 below the fill, size x0.25"
+2026-09-09 17:30,XAGUSD,2026-09-09 16:00,D20/10,BUY SIGNAL,67.87,2.79446,"buy at next bar's open, stop 2.7945 below the fill, size x0.25"
+2026-09-09 17:30,XAGUSD,2026-09-09 16:00,D40/20,BUY SIGNAL,67.87,2.79446,"buy at next bar's open, stop 2.7945 below the fill, size x0.25"
+2026-09-09 21:30,XAGUSD,2026-09-09 20:00,D15/15,BOUGHT,67.8715,65.07704,"size x0.25, 2.237 units"
+2026-09-09 21:30,XAGUSD,2026-09-09 20:00,D20/10,BOUGHT,67.8715,65.07704,"size x0.25, 2.237 units"
+2026-09-09 21:30,XAGUSD,2026-09-09 20:00,D40/20,BOUGHT,67.8715,65.07704,"size x0.25, 2.237 units"
+2026-09-10 13:30,XAGUSD,2026-09-10 12:00,D15/15,SOLD,65.07704,,"stop, P&L $-6.46 (-0.26R)"
+2026-09-10 13:30,XAGUSD,2026-09-10 12:00,D20/10,SOLD,65.07704,,"stop, P&L $-6.46 (-0.26R)"
+2026-09-10 13:30,XAGUSD,2026-09-10 12:00,D40/20,SOLD,65.07704,,"stop, P&L $-6.46 (-0.26R)"
+2026-09-17 13:30,XAUUSD,2026-09-17 12:00,D15/15,BUY SIGNAL,4373.31,129.75395,"buy at next bar's open, stop 129.75 below the fill, size x0.41"
+2026-09-17 13:30,XAUUSD,2026-09-17 12:00,D20/10,BUY SIGNAL,4373.31,129.75395,"buy at next bar's open, stop 129.75 below the fill, size x0.41"
+2026-09-17 17:30,XAUUSD,2026-09-17 16:00,D15/15,BOUGHT,4373.345,4243.59105,"size x0.41, 0.07843 units"
+2026-09-17 17:30,XAUUSD,2026-09-17 16:00,D20/10,BOUGHT,4373.345,4243.59105,"size x0.41, 0.07843 units"
+2026-09-18 10:30,XAUUSD,2026-09-18 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-09-18 10:30,XAUUSD,2026-09-18 08:00,D20/10,buy signal ignored,,,already in a trade
+2026-09-18 10:30,XAGUSD,2026-09-18 08:00,D15/15,BUY SIGNAL,67.245,2.8924,"buy at next bar's open, stop 2.8924 below the fill, size x0.37"
+2026-09-18 10:30,XAGUSD,2026-09-18 08:00,D20/10,BUY SIGNAL,67.245,2.8924,"buy at next bar's open, stop 2.8924 below the fill, size x0.37"
+2026-09-18 14:30,XAGUSD,2026-09-18 12:00,D15/15,BOUGHT,67.246,64.3536,"size x0.37, 3.211 units"
+2026-09-18 14:30,XAGUSD,2026-09-18 12:00,D20/10,BOUGHT,67.246,64.3536,"size x0.37, 3.211 units"
+2026-09-22 09:30,XAGUSD,2026-09-22 08:00,D20/10,SOLD,65.5825,,"exit channel, P&L $-5.75 (-0.23R)"
+2026-09-23 17:30,XAUUSD,2026-09-23 16:00,D15/15,SOLD,4284.975,,"exit channel, P&L $-7.43 (-0.30R)"
+2026-09-23 17:30,XAUUSD,2026-09-23 16:00,D20/10,SOLD,4284.975,,"exit channel, P&L $-7.43 (-0.30R)"
+2026-09-23 17:30,XAGUSD,2026-09-23 16:00,D15/15,SOLD,64.3536,,"stop, P&L $-9.73 (-0.39R)"
+2026-11-11 14:30,USDJPY,2026-11-11 12:00,D15/15,BUY SIGNAL,159.56,1.11089,"buy at next bar's open, stop 1.1109 below the fill, size x0.49"
+2026-11-11 14:30,USDJPY,2026-11-11 12:00,D20/10,BUY SIGNAL,159.56,1.11089,"buy at next bar's open, stop 1.1109 below the fill, size x0.49"
+2026-11-11 14:30,USDJPY,2026-11-11 12:00,D40/20,BUY SIGNAL,159.56,1.11089,"buy at next bar's open, stop 1.1109 below the fill, size x0.49"
+2026-11-11 14:30,USDJPY,2026-11-11 12:00,D55/20,BUY SIGNAL,159.56,1.11089,"buy at next bar's open, stop 1.1109 below the fill, size x0.49"
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D15/15,BOUGHT,159.56,158.44911,"size x0.49, 11.12 units"
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D20/10,BOUGHT,159.56,158.44911,"size x0.49, 11.12 units"
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D40/20,BOUGHT,159.56,158.44911,"size x0.49, 11.12 units"
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D55/20,buy signal ignored,,,already in a trade
+2026-11-11 18:30,USDJPY,2026-11-11 16:00,D55/20,BOUGHT,159.56,158.44911,"size x0.49, 11.12 units"
+2026-11-17 06:30,USDJPY,2026-11-17 04:00,D15/15,SOLD,159.12,,"exit channel, P&L $-4.62 (-0.18R)"
+2026-11-17 06:30,USDJPY,2026-11-17 04:00,D20/10,SOLD,159.12,,"exit channel, P&L $-4.62 (-0.18R)"
+2026-11-17 06:30,USDJPY,2026-11-17 04:00,D40/20,SOLD,159.12,,"exit channel, P&L $-4.62 (-0.18R)"
+2026-11-17 06:30,USDJPY,2026-11-17 04:00,D55/20,SOLD,159.12,,"exit channel, P&L $-4.62 (-0.18R)"
+2026-11-19 10:30,USDJPY,2026-11-19 08:00,D15/15,BUY SIGNAL,159.89,0.94249,"buy at next bar's open, stop 0.94249 below the fill, size x0.50"
+2026-11-19 14:30,USDJPY,2026-11-19 12:00,D15/15,BOUGHT,159.889,158.94651,"size x0.50, 13.32 units"
+2026-11-20 10:30,USDJPY,2026-11-20 08:00,D15/15,SOLD,158.94651,,"stop, P&L $-12.76 (-0.51R)"
+2026-11-27 10:30,USDJPY,2026-11-27 08:00,D15/15,BUY SIGNAL,159.516,0.89448,"buy at next bar's open, stop 0.89448 below the fill, size x0.45"
+2026-11-27 14:30,USDJPY,2026-11-27 12:00,D15/15,buy signal ignored,,,already in a trade
+2026-11-27 14:30,USDJPY,2026-11-27 12:00,D15/15,BOUGHT,159.515,158.62052,"size x0.45, 12.62 units"
+2026-12-01 06:30,USDJPY,2026-12-01 04:00,D15/15,buy signal ignored,,,already in a trade
+2026-12-01 06:30,USDJPY,2026-12-01 04:00,D20/10,BUY SIGNAL,159.88,0.79919,"buy at next bar's open, stop 0.79919 below the fill, size x0.46"
+2026-12-01 06:30,USDJPY,2026-12-01 04:00,D40/20,BUY SIGNAL,159.88,0.79919,"buy at next bar's open, stop 0.79919 below the fill, size x0.46"
+2026-12-01 10:30,USDJPY,2026-12-01 08:00,D20/10,BOUGHT,159.88,159.08081,"size x0.46, 14.37 units"
+2026-12-01 10:30,USDJPY,2026-12-01 08:00,D40/20,BOUGHT,159.88,159.08081,"size x0.46, 14.37 units"
+2026-12-01 18:30,USDJPY,2026-12-01 16:00,D15/15,buy signal ignored,,,already in a trade
+2026-12-01 18:30,USDJPY,2026-12-01 16:00,D20/10,buy signal ignored,,,already in a trade
+2026-12-01 18:30,USDJPY,2026-12-01 16:00,D40/20,buy signal ignored,,,already in a trade
+2026-12-01 18:30,USDJPY,2026-12-01 16:00,D55/20,BUY SIGNAL,160.594,0.891,"buy at next bar's open, stop 0.891 below the fill, size x0.46"
+2026-12-01 22:30,USDJPY,2026-12-01 20:00,D15/15,buy signal ignored,,,already in a trade
+2026-12-01 22:30,USDJPY,2026-12-01 20:00,D20/10,buy signal ignored,,,already in a trade
+2026-12-01 22:30,USDJPY,2026-12-01 20:00,D40/20,buy signal ignored,,,already in a trade
+2026-12-01 22:30,USDJPY,2026-12-01 20:00,D55/20,buy signal ignored,,,already in a trade
+2026-12-01 22:30,USDJPY,2026-12-01 20:00,D55/20,BOUGHT,160.594,159.703,"size x0.46, 12.89 units"
+2026-12-02 10:30,USDJPY,2026-12-02 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-12-02 10:30,USDJPY,2026-12-02 08:00,D20/10,buy signal ignored,,,already in a trade
+2026-12-02 10:30,USDJPY,2026-12-02 08:00,D40/20,buy signal ignored,,,already in a trade
+2026-12-02 10:30,USDJPY,2026-12-02 08:00,D55/20,buy signal ignored,,,already in a trade

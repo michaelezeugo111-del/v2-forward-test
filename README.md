@@ -1,0 +1,80 @@
+# v2 forward tester (free, runs on its own)
+
+Paper trading only. No broker is connected, no order is ever sent and nothing is paid for.
+It runs the v2 ensemble (the rules tested in v2 and v4, unchanged) on live prices and keeps a paper account per market.
+
+## What it does
+
+- **Every hour**, GitHub runs it for free on its own computers, so yours can be off.
+- It fetches the newest prices from Dukascopy's free public price feed (no account, no key) and builds the H4 bars in broker time (New York + 7 hours), as the backtests did.
+- It replays the v2 rules over every bar since the forward start, using the same engine as the backtest (with costs and swap), and saves what is new:
+  - **STATUS.md:** each market's equity, open positions with the stop to place, and any buy due at the next bar's open.
+  - **logs/bars.csv:** every completed H4 bar with each system's signal, whether it is in a trade and its stop, as known when the bar closed.
+  - **logs/events.csv:** buy signals, buys, sells, and any mismatch.
+  - **logs/trades.csv:** every closed trade with entry, exit, reason, cost, swap, P&L and R.
+  - **reports/week-YYYY-MM-DD.md:** a weekly report, also posted as a GitHub issue so it arrives by email.
+- Because each run replays all bars from the start, a late or missed run changes nothing; the next run catches up.
+  Each run also checks that trades it logged earlier still come out the same, and logs a MISMATCH if not.
+
+**Markets:** gold, plus silver and USDJPY as optional extras (the two best second markets in v4). Each has its own $10,000 paper account at 1% risk per signal set, so each can be compared with its own backtest.
+Turn a market off with `enabled = false` in config.toml.
+
+**Weekly report:** the week's P&L and trades; a check that every logged bar decision and trade matches a fresh backtest of the same bars; and the forward results against the 2007-2026 backtest (expected P&L and a 95% range for the same number of weeks, trades, win rate, average R), from reference.json.
+
+## Setup (about 10 minutes, all free)
+
+No password, API key or broker account is needed.
+
+1. **GitHub account:** sign up at github.com if you don't have one.
+2. **New repository:** on GitHub, press **New repository**, give it a name (for example `v2-forward-test`), and choose **Public** or **Private**.
+   - Public is the safer choice: GitHub's runners are free without limit there. Anyone can then see the rules and the log.
+   - Private uses about 600 of the 2,000 free minutes a month. Some people report that scheduled runs never start in private repositories on the free plan. If STATUS.md hasn't changed a few hours after step 5, switch the repository to public (Settings, bottom of the page).
+3. **Upload the files:** on the new repository's page, press **uploading an existing file** and drag in everything in this `forward-test` folder: `fwd`, `tools`, `config.toml`, `reference.json`, `requirements.txt`, `README.md`. Press **Commit changes**.
+   The `.github` folder is hidden on most computers and may not upload. Add it by hand: press **Add file**, then **Create new file**, type the name `.github/workflows/forward-test.yml`, paste in the contents of that file from this folder, and press **Commit changes**.
+4. **Let it save its logs:** in the repository go to **Settings**, then **Actions**, then **General**. Under **Workflow permissions** choose **Read and write permissions** and press **Save**.
+5. **First run:** open the **Actions** tab (press the green button if GitHub asks you to enable workflows), choose **v2 forward test** on the left, then **Run workflow**. The first run loads two years of history and takes a minute or two.
+   STATUS.md appears in the repository when it finishes. From then on it runs every hour by itself.
+6. **Emails:** GitHub emails you when a run fails. To get the weekly report by email, press **Watch** at the top of the repository and pick **All Activity** (or **Custom**, then **Issues**).
+
+The forward test starts at the first H4 bar after that first run. To start from a date in the past instead, set `start` in config.toml before the first run.
+
+## Settings (config.toml)
+
+- `start`: forward start ("auto" = first run).
+- `account_size`, `risk_per_signal_set_pct`: $10,000 and 1% by default, split across the four systems.
+- Per market: `cost_model` or `cost_bp_roundtrip` (spread, slippage and commission per round trip) and `swap_long_pct_per_year`.
+  Gold uses v2's own cost model ($0.40 + 1 basis point per ounce) and an FTMO-like swap of about 7.6% a year. Put your broker's long swap there if you know it.
+- `weekly_issue = false` stops the weekly GitHub issue.
+
+Edit the file on GitHub (open it, press the pencil, then **Commit changes**). Changing costs or swap after the start recalculates past trades, so the log will show MISMATCH lines for them; that is expected.
+
+## How closely it follows the backtest
+
+- `tools/replay_check.py` ran the tester hour by hour over June 1 to Dec 2, 2026, as if it had been switched on then (with 10% of runs skipped), and compared everything it logged with one backtest of the same bars using the original v2 code. Result: replay-check/replay_check.md.
+- `replay-check/source_compare_gold.txt`: Dukascopy's gold prices against OANDA's (the v4 data) over July 6 to Nov 12, 2026. H4 closes differ by a median of $0.32, and the v2 signals and trades were identical.
+- `tools/test_dukascopy.py` tests the price fetcher offline against made-up files in Dukascopy's format, including an hour published late, a weekend and a month end. The live feed itself couldn't be reached from where this was built, so the first real run on GitHub is the first live test.
+
+## Limits
+
+- Paper fills are the backtest's fills: entries at the next bar's open, stops at the stop price (or the open if it gaps through), channel exits at the bar's close, with the costs in config.toml on top. Real slippage on a fast market can be worse.
+- Swap is a fixed yearly rate from config.toml, charged per night held, not your broker's exact daily swap.
+- USDJPY's P&L is counted as a percentage of the account, as in v4, without converting yen to dollars.
+- Dukascopy's feed is public but has no service promise. If it stops answering, runs fail and GitHub emails you; nothing is lost, and the next working run catches up.
+- GitHub can start scheduled runs late when it is busy. That only delays the log; the results don't change.
+- Prices are bid prices (as in v2's own data), so they can differ slightly from your broker's chart.
+
+## Running it yourself (optional)
+
+```
+pip install -r requirements.txt
+python -m fwd.run
+python tools/test_dukascopy.py
+```
+
+## Files
+
+- `fwd/strategy.py`: the v2 rules and engine (copied from v2/code/strat2.py and engine2.py; proven identical by the replay check).
+- `fwd/dukascopy.py`: price fetching and cache. `fwd/run.py`: one hourly run. `fwd/report.py`: the weekly report.
+- `.github/workflows/forward-test.yml`: the schedule.
+- `reference.json`: the backtest's weekly figures per market (tools/make_reference.py).
+- `tools/`: replay check, fetcher test, reference builder and the data-source comparison (these need the backtest data and are not run on GitHub).
