@@ -23,14 +23,18 @@ CANDLE = struct.Struct('>5i1f')   # seconds offset, open, close, low, high, volu
 TICK = struct.Struct('>3i2f')     # ms offset, ask, bid, ask volume, bid volume
 PUBLISH_GRACE = dt.timedelta(hours=2)   # an hour file still missing this long after the hour ends is treated as empty
 UTC = dt.timezone.utc
+# Whole-run time budget for downloads. GitHub stops the job at 20 minutes, so stop fetching well before that,
+# save what was fetched, and let the next hourly run carry on from there.
+RUN_START = time.monotonic()
+FETCH_BUDGET_S = float(os.environ.get('FETCH_BUDGET_S', 600))
 
 
-def _get(url, tries=5):
+def _get(url, tries=3):
     """Bytes of the file, b'' for an empty file, None if the feed has no such file (404)."""
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -40,7 +44,7 @@ def _get(url, tries=5):
         except Exception:
             if k == tries - 1:
                 raise
-        time.sleep(3 * (k + 1))
+        time.sleep(2 * (k + 1))
 
 
 def _decode(raw, rec):
@@ -120,8 +124,15 @@ class DukascopySource:
             self.log(f"{self.sym}: first run, loading history from {cur:%Y-%m-%d}")
         else:
             cur = th.to_pydatetime()
-        parts, nreq = [], 0
-        while nreq < max_requests:
+        parts, nreq, err = [], 0, None
+        t0 = time.monotonic()
+        try:
+          while nreq < max_requests:
+            if time.monotonic() - RUN_START > FETCH_BUDGET_S:
+                self.log(f"{self.sym}: download time budget used up at {cur:%Y-%m-%d %H:00}, the next run carries on")
+                break
+            if nreq and nreq % 10 == 0:
+                self.log(f"{self.sym}: {nreq} files fetched, now at {cur:%Y-%m-%d %H:00} ({time.monotonic() - t0:.0f}s)")
             ms = cur.replace(day=1, hour=0)
             if cur == ms and _next_month(ms) <= now - dt.timedelta(hours=6):
                 raw = _get(_url(self.sym, cur, 'month')); nreq += 1
@@ -144,6 +155,9 @@ class DukascopySource:
             if raw:
                 parts.append(_ticks_h1(raw, cur, scale))
             cur = end
+        except Exception as e:   # feed unreachable or too slow: keep what was fetched, report the error after saving
+            err = e
+            self.log(f"{self.sym}: download failed at {cur:%Y-%m-%d %H:00} after {nreq} files: {e!r}")
         new = pd.concat([p for p in parts if len(p)]) if any(len(p) for p in parts) else None
         df = self._load()
         if new is not None:
@@ -155,6 +169,8 @@ class DukascopySource:
         os.makedirs(self.dir, exist_ok=True)
         json.dump({'final_through_utc': pd.Timestamp(cur).strftime('%Y-%m-%dT%H:%M:%SZ'),
                    'requests_last_run': nreq}, open(self.meta, 'w'))
+        if err is not None:
+            raise RuntimeError(f"price feed: {err!r}")
         return 0 if new is None else len(new)
 
     def h1(self):
