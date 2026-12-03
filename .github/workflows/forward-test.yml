@@ -31,6 +31,8 @@ jobs:
 
       - name: Run the forward tester
         id: ft
+        env:
+          PYTHONUNBUFFERED: "1"   # show progress in the log as it happens
         run: python -m fwd.run
 
       - name: Save logs
