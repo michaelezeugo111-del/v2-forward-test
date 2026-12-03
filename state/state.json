@@ -1,0 +1,14 @@
+{
+ "start": {
+  "XAUUSD": "2026-12-03 00:00:00",
+  "XAGUSD": "2026-12-03 00:00:00",
+  "USDJPY": "2026-12-03 00:00:00"
+ },
+ "last_bar": {},
+ "fetch_failures": {
+  "XAUUSD": 0,
+  "XAGUSD": 0,
+  "USDJPY": 0
+ },
+ "last_run_utc": "2026-12-03 22:26"
+}
