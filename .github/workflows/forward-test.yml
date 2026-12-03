@@ -1,0 +1,51 @@
+name: v2 forward test
+
+on:
+  schedule:
+    - cron: "17 * * * 0-5"   # every hour at :17 UTC, Sunday to Friday (after each H4 bar closes)
+    - cron: "17 12 * * 6"    # Saturday midday UTC, so the weekly report is written even if Friday's last run was late
+  workflow_dispatch: {}      # lets you start a run by hand from the Actions tab
+
+permissions:
+  contents: write            # to save the logs back to the repository
+  issues: write              # to post the weekly report as an issue (GitHub emails it to you)
+
+concurrency:
+  group: forward-test
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run the forward tester
+        id: ft
+        run: python -m fwd.run
+
+      - name: Save logs
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data logs state reports STATUS.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -q -m "forward test $(date -u '+%Y-%m-%d %H:%M') UTC"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+
+      - name: Post weekly report
+        if: steps.ft.outputs.report != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Forward test weekly report $(basename '${{ steps.ft.outputs.report }}' .md)" --body-file "${{ steps.ft.outputs.report }}"
