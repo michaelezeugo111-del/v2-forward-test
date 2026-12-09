@@ -1,0 +1,5 @@
+logged_at_utc,market,bar_time,system,event,price,stop,detail
+2026-12-09 21:04,USDJPY,2026-12-09 04:00,D15/15,BUY SIGNAL,161.115,0.93207,"buy at next bar's open, stop 0.93207 below the fill, size x0.52"
+2026-12-09 21:04,USDJPY,2026-12-09 08:00,D15/15,buy signal ignored,,,already in a trade
+2026-12-09 21:04,USDJPY,2026-12-09 08:00,D15/15,BOUGHT,161.116,160.18393,"size x0.52, 14.03 units"
+2026-12-09 21:04,USDJPY,2026-12-09 08:00,D20/10,BUY SIGNAL,161.211,0.92431,"buy at next bar's open, stop 0.92431 below the fill, size x0.52"
