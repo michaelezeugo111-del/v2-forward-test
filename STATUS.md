@@ -1,8 +1,10 @@
 # v2 forward test: status
 
-Updated 2026-12-17 07:20 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
+Updated 2026-12-17 15:06 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
 
 ## Gold
+
+- **Price update failed on this run:** price fetch failed (1 runs in a row): OANDA data has not been updated since 2026-12-11 18:00 UTC (97 trading hours behind). Shown below is the last good data.
 
 - **Last completed bar:** 2026-12-11 16:00, close 3719.7
 - **Equity:** $10,000.00 (started $10,000 on 2026-12-03 00:00), 0 closed trades, realized $0.00
@@ -15,6 +17,8 @@ Updated 2026-12-17 07:20 UTC. Paper trading only: no orders go to any broker. Ti
 | D15/15 | flat | | |
 
 ## Silver (optional extra)
+
+- **Price update failed on this run:** price fetch failed (1 runs in a row): OANDA data has not been updated since 2026-12-11 16:00 UTC (99 trading hours behind). Shown below is the last good data.
 
 - **Last completed bar:** 2026-12-11 12:00, close 43.535
 - **Equity:** $10,000.00 (started $10,000 on 2026-12-03 00:00), 0 closed trades, realized $0.00
