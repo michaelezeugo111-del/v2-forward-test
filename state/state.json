@@ -10,10 +10,10 @@
   "USDJPY": "2026-12-11 20:00:00"
  },
  "fetch_failures": {
-  "XAUUSD": 10,
-  "XAGUSD": 10,
-  "USDJPY": 9
+  "XAUUSD": 11,
+  "XAGUSD": 11,
+  "USDJPY": 10
  },
- "last_run_utc": "2026-12-20 05:04",
- "last_report_week": "2026-12-12 00:00:00"
+ "last_run_utc": "2026-12-20 10:51",
+ "last_report_week": "2026-12-19 00:00:00"
 }
