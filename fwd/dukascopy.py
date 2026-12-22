@@ -29,12 +29,14 @@ RUN_START = time.monotonic()
 FETCH_BUDGET_S = float(os.environ.get('FETCH_BUDGET_S', 600))
 
 
-def _get(url, tries=3):
-    """Bytes of the file, b'' for an empty file, None if the feed has no such file (404)."""
+def _get(url, tries=4):
+    """Bytes of the file, b'' for an empty file, None if the feed has no such file (404).
+    Dukascopy limits how fast it serves files and answers 503 when asked too quickly, so wait longer after each
+    refusal (5, 10, 20 s) before giving up."""
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA})
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -44,7 +46,7 @@ def _get(url, tries=3):
         except Exception:
             if k == tries - 1:
                 raise
-        time.sleep(2 * (k + 1))
+        time.sleep(min(5 * 2 ** k, 30))
 
 
 def _decode(raw, rec):

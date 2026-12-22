@@ -1,6 +1,6 @@
 """One run of the v2 forward tester. The scheduler calls `python -m fwd.run` every hour.
 
-Each run: fetch any new hourly prices (OANDA's, from public GitHub data; Dukascopy optional) -> build the completed H4 bars -> replay the v2 rules over every bar since the
+Each run: fetch any new hourly prices (OANDA's from public GitHub data, then Dukascopy's once OANDA's stop; see fallback.py) -> build the completed H4 bars -> replay the v2 rules over every bar since the
 forward start (so a late or missed run changes nothing) -> append what is new to the logs -> rewrite STATUS.md ->
 write the weekly report once a week is complete.
 
@@ -26,6 +26,7 @@ import pandas as pd
 
 from . import strategy as S
 from .dukascopy import DukascopySource, to_broker
+from .fallback import FallbackSource
 from .oanda_github import OandaGithubSource
 
 AGG = {'open': 'first', 'high': 'max', 'low': 'min', 'close': 'last', 'volume': 'sum'}
@@ -227,8 +228,13 @@ def main(argv=None, root=ROOT, source_factory=None, now=None, log=print):
     for d in ('data', 'logs', 'state', 'reports'):   # the save step on GitHub needs every one of these to exist
         os.makedirs(os.path.join(root, d), exist_ok=True)
     if source_factory is None:
-        Src = DukascopySource if cfg.get('price_source', 'oanda') == 'dukascopy' else OandaGithubSource
-        source_factory = lambda sym: Src(sym, os.path.join(root, 'data'), cfg['bootstrap_months'], log)
+        kind = cfg.get('price_source', 'oanda_then_dukascopy')
+        if kind == 'oanda_then_dukascopy':
+            source_factory = lambda sym: FallbackSource(sym, os.path.join(root, 'data'), cfg['bootstrap_months'], log,
+                                                        switch_after_hours=cfg.get('switch_after_hours', 72))
+        else:
+            Src = DukascopySource if kind == 'dukascopy' else OandaGithubSource
+            source_factory = lambda sym: Src(sym, os.path.join(root, 'data'), cfg['bootstrap_months'], log)
     results = []
     for sym, mkt in cfg['markets'].items():
         if not mkt.get('enabled', True):

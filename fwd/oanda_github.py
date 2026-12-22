@@ -86,8 +86,9 @@ class OandaGithubSource:
             return pd.Timestamp(json.load(open(self.meta))['final_through_utc'])
         return None
 
-    def update(self, now=None):
-        """Download the month files from the last complete hour to now. Returns the number of new hours."""
+    def update(self, now=None, check_stale=True):
+        """Download the month files from the last complete hour to now. Returns the number of new hours.
+        check_stale=False leaves the staleness check to the caller (fwd/fallback.py switches source instead)."""
         now = pd.Timestamp(now or dt.datetime.now(UTC))
         th = self.through()
         if th is None:
@@ -128,7 +129,7 @@ class OandaGithubSource:
         json.dump({'final_through_utc': th.strftime('%Y-%m-%dT%H:%M:%SZ'), 'files_last_run': len(months)},
                   open(self.meta, 'w'))
         behind = sum(1 for t in pd.date_range(th, now.floor('h'), freq='h', inclusive='left') if not _closed(t))
-        if behind > STALE_MARKET_HOURS:
+        if check_stale and behind > STALE_MARKET_HOURS:
             raise RuntimeError(f"OANDA data has not been updated since {th:%Y-%m-%d %H:%M} UTC "
                                f"({behind} trading hours behind)")
         self.log(f"{self.sym}: prices complete up to {th:%Y-%m-%d %H:%M} UTC ({n_new} new hours)")

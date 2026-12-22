@@ -12,9 +12,13 @@ risk_per_signal_set_pct = 1.0     # split equally across the four channel system
 # History loaded on the first run. 14 months is the minimum for the 600-bar average and the 126-day trend sizing.
 bootstrap_months = 24
 
-# Where prices come from. "oanda" (default): OANDA's prices from free public GitHub data, the same data as the
-# backtests; updated about once a day. "dukascopy": Dukascopy's free feed (it refuses GitHub's servers at times).
-price_source = "oanda"
+# Where prices come from.
+# "oanda_then_dukascopy" (default): OANDA's prices from free public GitHub data (the backtests' data) for as long as
+#   they keep updating; once they fall more than switch_after_hours trading hours behind, Dukascopy's free prices
+#   from then on (a public GitHub copy, plus Dukascopy's own feed when it answers). See fwd/fallback.py.
+# "oanda": OANDA only (fails once its data stops). "dukascopy": Dukascopy's own feed only.
+price_source = "oanda_then_dukascopy"
+switch_after_hours = 72
 
 # Open a GitHub issue with each weekly report (GitHub then emails it to you).
 weekly_issue = true
