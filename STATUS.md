@@ -1,6 +1,6 @@
 # v2 forward test: status
 
-Updated 2026-12-24 16:31 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
+Updated 2026-12-24 21:59 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
 
 ## Gold
 
@@ -28,7 +28,7 @@ Updated 2026-12-24 16:31 UTC. Paper trading only: no orders go to any broker. Ti
 
 ## USDJPY (optional extra)
 
-- **Last completed bar:** 2026-12-24 08:00, close 161.94
+- **Last completed bar:** 2026-12-24 12:00, close 161.96
 - **Equity:** $9,983.04 (started $10,000 on 2026-12-03 00:00), 4 closed trades, realized $-16.96
 
 | System | Position | Stop | |
