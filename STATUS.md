@@ -1,10 +1,10 @@
 # v2 forward test: status
 
-Updated 2026-12-24 21:59 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
+Updated 2026-12-25 02:36 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
 
 ## Gold
 
-- **Last completed bar:** 2026-12-24 00:00, close 3621.5
+- **Last completed bar:** 2026-12-24 04:00, close 3648.9
 - **Equity:** $10,000.00 (started $10,000 on 2026-12-03 00:00), 0 closed trades, realized $0.00
 
 | System | Position | Stop | |
