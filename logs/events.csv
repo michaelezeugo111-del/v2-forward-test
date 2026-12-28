@@ -22,3 +22,5 @@ logged_at_utc,market,bar_time,system,event,price,stop,detail
 2026-12-22 01:48,USDJPY,2026-12-17 12:00,D20/10,SOLD,161.18658,,"stop, P&L $0.25 (+0.01R)"
 2026-12-22 01:48,USDJPY,2026-12-17 12:00,D40/20,SOLD,161.18658,,"stop, P&L $-9.39 (-0.38R)"
 2026-12-22 01:48,USDJPY,2026-12-17 12:00,D55/20,SOLD,161.18658,,"stop, P&L $-9.39 (-0.38R)"
+2026-12-28 11:34,USDJPY,2026-12-28 00:00,D15/15,BUY SIGNAL,162.2,0.73236,"buy at next bar's open, stop 0.73236 below the fill, size x0.54"
+2026-12-28 11:34,USDJPY,2026-12-28 00:00,D20/10,BUY SIGNAL,162.2,0.73236,"buy at next bar's open, stop 0.73236 below the fill, size x0.54"
