@@ -1,10 +1,10 @@
 # v2 forward test: status
 
-Updated 2026-12-30 22:41 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
+Updated 2026-12-30 23:39 UTC. Paper trading only: no orders go to any broker. Times are broker time (New York + 7h).
 
 ## Gold
 
-- **Last completed bar:** 2026-12-30 08:00, close 3549.1
+- **Last completed bar:** 2026-12-30 12:00, close 3538.5
 - **Equity:** $10,000.00 (started $10,000 on 2026-12-03 00:00), 0 closed trades, realized $0.00
 
 | System | Position | Stop | |
@@ -16,7 +16,7 @@ Updated 2026-12-30 22:41 UTC. Paper trading only: no orders go to any broker. Ti
 
 ## Silver (optional extra)
 
-- **Last completed bar:** 2026-12-30 04:00, close 41.627
+- **Last completed bar:** 2026-12-30 08:00, close 41.093
 - **Equity:** $10,000.00 (started $10,000 on 2026-12-03 00:00), 0 closed trades, realized $0.00
 
 | System | Position | Stop | |
